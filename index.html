@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111C2E">
+<meta name="description" content="Prajwal Shrestha - Website currently under maintenance.">
+<meta name="author" content="Prajwal Shrestha">
+
+<title>Under Maintenance | Prajwal Shrestha</title>
+
+<style>
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+:root {
+    --navy: #111C2E;
+    --navy-light: #1B2B43;
+    --gold: #D9B879;
+    --gold-light: #F0D9A7;
+    --ivory: #F5F0E6;
+    --red: #772F36;
+    --text-muted: #B9C2CF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(217,184,121,.15),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(119,47,54,.16),
+            transparent 40%
+        ),
+        var(--navy);
+
+    color: var(--ivory);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ==============================
+   BACKGROUND ANIMATIONS
+================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+
+    background-image:
+        linear-gradient(
+            rgba(217,184,121,.15) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(217,184,121,.15) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+}
+
+/* Mandala */
+
+.mandala {
+    position: absolute;
+    width: 750px;
+    height: 750px;
+    top: 50%;
+    left: 50%;
+
+    border: 1px solid rgba(217,184,121,.15);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    animation: mandalaRotate 90s linear infinite;
+}
+
+.mandala::before {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px solid rgba(217,184,121,.2);
+    border-radius: 50%;
+}
+
+.mandala::after {
+    content: "";
+    position: absolute;
+    inset: 85px;
+    border: 1px dashed rgba(217,184,121,.3);
+    border-radius: 50%;
+}
+
+.mandala-inner {
+    position: absolute;
+    inset: 145px;
+    border: 1px solid rgba(217,184,121,.2);
+    border-radius: 50%;
+}
+
+.mandala-inner::before,
+.mandala-inner::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(217,184,121,.2);
+    border-radius: 50%;
+}
+
+.mandala-inner::after {
+    inset: 45px;
+    border-style: dashed;
+}
+
+/* Decorative corners */
+
+.corner {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(217,184,121,.15);
+    transform: rotate(45deg);
+}
+
+.corner-one {
+    top: -120px;
+    left: -120px;
+}
+
+.corner-two {
+    bottom: -120px;
+    right: -120px;
+}
+
+/* ==============================
+   MAIN CARD
+================================= */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 720px;
+
+    padding: 60px 40px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27,43,67,.96),
+            rgba(17,28,46,.96)
+        );
+
+    border: 1px solid rgba(217,184,121,.4);
+
+    box-shadow:
+        0 25px 100px rgba(0,0,0,.4),
+        inset 0 0 45px rgba(217,184,121,.025);
+
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.container::before,
+.container::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-color: var(--gold);
+    border-style: solid;
+}
+
+.container::before {
+    top: 12px;
+    left: 12px;
+    border-width: 1px 0 0 1px;
+}
+
+.container::after {
+    bottom: 12px;
+    right: 12px;
+    border-width: 0 1px 1px 0;
+}
+
+/* ==============================
+   BRANDING
+================================= */
+
+.logo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(217,184,121,.3);
+    outline-offset: 5px;
+
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: -3px;
+
+    margin-bottom: 20px;
+}
+
+.brand-name {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.brand-subtitle {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+/* ==============================
+   ORNAMENT
+================================= */
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin: 35px 0 25px;
+    color: var(--gold);
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.flower {
+    font-size: 34px;
+    animation: flowerRotate 25s linear infinite;
+}
+
+/* ==============================
+   HEADING
+================================= */
+
+.eyebrow {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 20px 0;
+
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: normal;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+/* ==============================
+   DESCRIPTION
+================================= */
+
+.description {
+    max-width: 500px;
+    margin: auto;
+
+    color: var(--text-muted);
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* ==============================
+   MAINTENANCE STATUS
+================================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 30px 0;
+
+    padding: 13px 20px;
+
+    border: 1px solid rgba(217,184,121,.4);
+    background: rgba(217,184,121,.06);
+
+    color: var(--gold-light);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    animation: pulse 1.6s infinite;
+}
+
+/* ==============================
+   CONTACT BUTTON
+================================= */
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 16px 30px;
+
+    background: var(--gold);
+    color: var(--navy);
+
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    transition: all .3s ease;
+}
+
+.contact-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(217,184,121,.25);
+}
+
+.email {
+    margin-top: 15px;
+
+    color: var(--text-muted);
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* ==============================
+   FOOTER
+================================= */
+
+.tagline {
+    margin-top: 40px;
+
+    color: var(--gold);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+footer {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(217,184,121,.2);
+
+    color: #8995A6;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* ==============================
+   KEYFRAME ANIMATIONS
+================================= */
+
+@keyframes mandalaRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes flowerRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(217,184,121,.6);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(217,184,121,0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(217,184,121,0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 45px 22px;
+    }
+
+    .brand-name {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .status {
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 11px;
+    }
+
+    .mandala {
+        width: 450px;
+        height: 450px;
+    }
+
+    .tagline {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+
+    <div class="grid"></div>
+
+    <div class="mandala">
+        <div class="mandala-inner"></div>
+    </div>
+
+    <div class="corner corner-one"></div>
+    <div class="corner corner-two"></div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <!-- BRAND -->
+
+    <div class="logo">PR.</div>
+
+    <div class="brand-name">
+        Prajwal Shrestha
+    </div>
+
+    <div class="brand-subtitle">
+        CA ASPIRANT &amp; DIGITAL CREATOR
+    </div>
+
+    <!-- DECORATION -->
+
+    <div class="ornament">
+        <span class="flower">✿</span>
+    </div>
+
+    <!-- HEADING -->
+
+    <div class="eyebrow">
+        Something new is taking shape
+    </div>
+
+    <h1>
+        Something<br>
+        <span>Beautiful Is Coming.</span>
+    </h1>
+
+    <!-- DESCRIPTION -->
+
+    <p class="description">
+        I'm currently working behind the scenes to
+        improve this website and create a better
+        experience for everyone.
+
+        New ideas, improved features and exciting
+        content are on their way.
+
+        Thank you for your patience and continued support.
+    </p>
+
+    <!-- STATUS -->
+
+    <div class="status">
+        <span class="status-dot"></span>
+        WEBSITE UNDER MAINTENANCE
+    </div>
+
+    <br>
+
+    <!-- EMAIL CONTACT -->
+
+    <a
+        class="contact-button"
+        href="mailto:info@prajwalshrestha2.com.np?subject=Website%20Inquiry"
+    >
+        <span>✉</span>
+        Contact Me
+    </a>
+
+    <div class="email">
+        info@prajwalshrestha2.com.np
+    </div>
+
+    <!-- TAGLINE -->
+
+    <div class="tagline">
+        LEARN. BUILD. CALCULATE. GROW.
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © <span id="year"></span> PRAJWAL SHRESTHA
+        <br>
+        ALL RIGHTS RESERVED.
+    </footer>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Automatically update copyright year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
